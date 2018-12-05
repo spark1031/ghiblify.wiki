@@ -63,7 +63,6 @@
 
 + index on `name`
 
-//joins table: a user follows many playlists & a playlist has many followers
 ## `users_playlists`
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
@@ -72,12 +71,12 @@
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
++ joins table: a user follows many playlists & a playlist has many followers
 + `user_id` references `users`
 + `playlist_id` references `playlists`
 + index on `user_id`
 + index on `playlist_id`
 
-//joins table: a user has many followers & a user follows many users
 ## `users_followers`
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
@@ -86,12 +85,12 @@
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
++ joins table: a user has many followers & a user follows many users
 + `user1_id` references `users`
 + `user2_id` references `users`
 + index on `user1_id`
 + index on `user2_id`
 
-//joins table: a user follows many artists & a artist has many followers
 ## `users_artists`
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
@@ -100,12 +99,12 @@
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
++ joins table: a user follows many artists & a artist has many followers
 + `user_id` references `users`
 + `artist_id` references `artists`
 + index on `user_id`
 + index on `artist_id`
 
-//joins table: a playlist has many songs & a song is part of many playlists
 ## `playlists_songs`
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
@@ -114,6 +113,7 @@
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
++ joins table: a playlist has many songs & a song is part of many playlists
 + `song_id` references `songs`
 + `playlist_id` references `playlists`
 + index on `song_id`
