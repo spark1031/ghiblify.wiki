@@ -19,6 +19,7 @@
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
 | `title`              | string    | not null                       |
+| `genre`              | string    | not null                       |
 | `coverUrl`           | string    | not null, unique               |
 | `artist_id`          | integer   | not null, indexed              |
 | `created_at`         | datetime  | not null                       |
