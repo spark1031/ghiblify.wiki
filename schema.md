@@ -20,7 +20,7 @@
 | `id`                 | integer   | not null, primary key          |
 | `title`              | string    | not null                       |
 | `genre`              | string    | not null                       |
-| `coverUrl`           | string    | not null, unique               |
+| `cover_url`          | string    | not null, unique               |
 | `artist_id`          | integer   | not null, indexed              |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
@@ -33,7 +33,7 @@
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
 | `title`              | string    | not null                       |
-| `songUrl`            | string    | not null, unique               |
+| `song_url`            | string    | not null, unique               |
 | `artist_id`          | integer   | not null, indexed              |
 | `album_id`           | integer   | not null, indexed              |
 | `created_at`         | datetime  | not null                       |
@@ -49,6 +49,7 @@
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
 | `name`               | string    | not null                       |
+| `image_url`          | string    |                                |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
@@ -59,12 +60,15 @@
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
 | `name`               | string    | not null                       |
+| `creator_id`         | integer   | not null                       |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
++ `creator_id` references `users`
++ index on `creator_id`
 + index on `name`
 
-## `users_playlists`
+## `playlist_followers`
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `user_id`            | integer   | not null, indexed              |
@@ -78,7 +82,7 @@
 + index on `user_id`
 + index on `playlist_id`
 
-## `users_followers`
+## `user_followers`
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `user1_id`           | integer   | not null, indexed              |
@@ -92,7 +96,7 @@
 + index on `user1_id`
 + index on `user2_id`
 
-## `users_artists`
+## `artist_followers`
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `user_id`            | integer   | not null, indexed              |
@@ -106,7 +110,7 @@
 + index on `user_id`
 + index on `artist_id`
 
-## `playlists_songs`
+## `playlist_songs`
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `song_id`            | integer   | not null, indexed              |
