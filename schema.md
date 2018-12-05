@@ -4,7 +4,7 @@
 | column name       | data type | details                   |
 |:------------------|:---------:|:--------------------------|
 | `id`              | integer   | not null, primary key     |
-| `username`        | string    | not null, indexed         |
+| `username`        | string    | not null, indexed, unique |
 | `email`           | string    | not null, indexed, unique |         
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, indexed, unique |
@@ -12,6 +12,7 @@
 | `updated_at`      | datetime  | not null                  |
 
 + index on `username, unique: true`
++ index on `email, unique: true`
 + index on `session_token, unique: true`
   
 ## `albums`
@@ -26,6 +27,7 @@
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
++ `cover_url, unique: true`
 + `artist_id` references `artists`
 + index on `artist_id`
 + index on `genre`
@@ -41,6 +43,7 @@
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
++ `song_url, unique: true`
 + `artist_id` references `artists`
 + `album_id` references `albums`
 + index on `artist_id`
