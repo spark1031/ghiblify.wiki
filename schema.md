@@ -19,7 +19,8 @@
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
 | `title`              | string    | not null                       |
-| `genre`              | string    | not null                       |
+| `year`               | integer   | not null                       |
+| `genre`              | string    | not null, indexed              |
 | `cover_url`          | string    | not null, unique               |
 | `artist_id`          | integer   | not null, indexed              |
 | `created_at`         | datetime  | not null                       |
@@ -27,13 +28,14 @@
 
 + `artist_id` references `artists`
 + index on `artist_id`
++ index on `genre`
 
 ## `songs`
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
 | `title`              | string    | not null                       |
-| `song_url`            | string    | not null, unique               |
+| `song_url`           | string    | not null, unique               |
 | `artist_id`          | integer   | not null, indexed              |
 | `album_id`           | integer   | not null, indexed              |
 | `created_at`         | datetime  | not null                       |
