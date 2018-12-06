@@ -134,3 +134,6 @@
 + `playlist_id` references `playlists`
 + index on `song_id`
 + index on `playlist_id`
+belongs to a song, belongs to a playlist
+
+playlist has many playlist songs; song has many playlist songs; song has many playlists through playlist songs, source: song
