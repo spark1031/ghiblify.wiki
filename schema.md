@@ -27,6 +27,8 @@
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
++ `belongs_to` artist
++ `has_many` songs
 + `cover_url, unique: true`
 + `artist_id` references `artists`
 + index on `artist_id`
@@ -43,6 +45,8 @@
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
++ `belongs_to` artist
++ `belongs_to` album
 + `song_url, unique: true`
 + `artist_id` references `artists`
 + `album_id` references `albums`
@@ -58,6 +62,8 @@
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
++ `has_many` albums
++ `has_many` songs
 + index on `name`
 
 ## `playlists`
