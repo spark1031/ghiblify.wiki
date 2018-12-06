@@ -1,4 +1,5 @@
-## Sample State
+# Sample State
+
 ```js
   const walkmanXState = {
     entities: {
