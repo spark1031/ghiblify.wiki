@@ -32,7 +32,6 @@
 | `title`      |  string   | not null              |
 | `year`       |  integer  | not null              |
 | `genre`      |  string   | not null, indexed     |
-| `cover_url`  |  string   | not null, unique      |
 | `artist_id`  |  integer  | not null, indexed     |
 | `created_at` | datetime  | not null              |
 | `updated_at` | datetime  | not null              |
@@ -42,7 +41,6 @@
 - `artist_id` references `artists`
 - index on `artist_id`
 - index on `genre`
-- `cover_url, unique: true`
 
 ## `songs`
 
@@ -50,7 +48,6 @@
 | :----------- | :-------: | :-------------------- |
 | `id`         |  integer  | not null, primary key |
 | `title`      |  string   | not null              |
-| `song_url`   |  string   | not null, unique      |
 | `artist_id`  |  integer  | not null, indexed     |
 | `album_id`   |  integer  | not null, indexed     |
 | `created_at` | datetime  | not null              |
@@ -64,7 +61,6 @@
 - `album_id` references `albums`
 - index on `artist_id`
 - index on `album_id`
-- `song_url, unique: true`
 
 ## `artists`
 
@@ -72,7 +68,6 @@
 | :----------- | :-------: | :-------------------- |
 | `id`         |  integer  | not null, primary key |
 | `name`       |  string   | not null              |
-| `image_url`  |  string   |                       |
 | `created_at` | datetime  | not null              |
 | `updated_at` | datetime  | not null              |
 
