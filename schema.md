@@ -96,8 +96,8 @@
 ## `user_followers`
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
-| `user1_id`           | integer   | not null, indexed              |
-| `user2_id`           | integer   | not null, indexed              |
+| `user1_id` followee_id           | integer   | not null, indexed              |
+| `user2_id` follower_id           | integer   | not null, indexed              |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
