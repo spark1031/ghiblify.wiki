@@ -103,12 +103,13 @@
 
 ## `playlist_follows`
 
-| column name   | data type | details           |
-| :------------ | :-------: | :---------------- |
-| `user_id`     |  integer  | not null, indexed |
-| `playlist_id` |  integer  | not null, indexed |
-| `created_at`  | datetime  | not null          |
-| `updated_at`  | datetime  | not null          |
+| column name   | data type | details               |
+| :------------ | :-------: | :-------------------- |
+| `id`          |  integer  | not null, primary key |
+| `user_id`     |  integer  | not null, indexed     |
+| `playlist_id` |  integer  | not null, indexed     |
+| `created_at`  | datetime  | not null              |
+| `updated_at`  | datetime  | not null              |
 
 - joins table: a user follows many playlists & a playlist has many followers
 - `belongs_to` `follower`
@@ -120,12 +121,13 @@
 
 ## `user_follows`
 
-| column name   | data type | details           |
-| :------------ | :-------: | :---------------- |
-| `followee_id` |  integer  | not null, indexed |
-| `follower_id` |  integer  | not null, indexed |
-| `created_at`  | datetime  | not null          |
-| `updated_at`  | datetime  | not null          |
+| column name   | data type | details               |
+| :------------ | :-------: | :-------------------- |
+| `id`          |  integer  | not null, primary key |
+| `followee_id` |  integer  | not null, indexed     |
+| `follower_id` |  integer  | not null, indexed     |
+| `created_at`  | datetime  | not null              |
+| `updated_at`  | datetime  | not null              |
 
 - joins table: a user has many followers & a user follows many users
 - `belongs_to` `followee`
@@ -137,12 +139,13 @@
 
 ## `artist_follows`
 
-| column name  | data type | details           |
-| :----------- | :-------: | :---------------- |
-| `user_id`    |  integer  | not null, indexed |
-| `artist_id`  |  integer  | not null, indexed |
-| `created_at` | datetime  | not null          |
-| `updated_at` | datetime  | not null          |
+| column name  | data type | details               |
+| :----------- | :-------: | :-------------------- |
+| `id`         |  integer  | not null, primary key |
+| `user_id`    |  integer  | not null, indexed     |
+| `artist_id`  |  integer  | not null, indexed     |
+| `created_at` | datetime  | not null              |
+| `updated_at` | datetime  | not null              |
 
 - joins table: a user follows many artists & a artist has many followers
 - `belongs_to` `user`
@@ -154,12 +157,13 @@
 
 ## `playlist_songs`
 
-| column name   | data type | details           |
-| :------------ | :-------: | :---------------- |
-| `song_id`     |  integer  | not null, indexed |
-| `playlist_id` |  integer  | not null, indexed |
-| `created_at`  | datetime  | not null          |
-| `updated_at`  | datetime  | not null          |
+| column name   | data type | details               |
+| :------------ | :-------: | :-------------------- |
+| `id`          |  integer  | not null, primary key |
+| `song_id`     |  integer  | not null, indexed     |
+| `playlist_id` |  integer  | not null, indexed     |
+| `created_at`  | datetime  | not null              |
+| `updated_at`  | datetime  | not null              |
 
 - joins table: a playlist has many songs & a song is part of many playlists
 - `belongs_to` `song`
