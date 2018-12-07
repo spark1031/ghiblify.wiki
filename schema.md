@@ -14,9 +14,10 @@
 
 - `has_many` `playlist_follows`
 - `has_many` `followed_playlists` (`through` `playlist_follows`; `source` `user`)
-- `has_many` `user_follows`
-- `has_many` `followed_users` (`through` `user_follows`; `source` `user`)
-- `has_many` `followers` (`through` `user_follows`; `source` `user`)
+- `has_many` `followed_user_follows`
+- `has_many` `followers_user_follows`
+- `has_many` `followed_users` (`through` `followed_user_follows`; `source` `user`)
+- `has_many` `followers` (`through` `followers_user_follows`; `source` `user`)
 - `has_many` `artist_follows`
 - `has_many` `followed_artists` (`through` `artist_follows`; `source` `user`)
 - `has_many` `playlists`
