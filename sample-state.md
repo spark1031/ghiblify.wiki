@@ -133,6 +133,7 @@
     errors: {
       userErrors: ["Please name your playlist"],
       sessionErrors: ["Invalid username/password"],
+      playlistErrors: ["Playlist must have at least one song"]
     }
   }
 ```
