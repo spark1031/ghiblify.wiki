@@ -32,13 +32,15 @@
           id: 1,
           title: 'Divinity',
           songUrl: 'https://www.toneden.io/badhabitedm/post/divinity-bad-habit-flip',
-          artistId: 1
+          artistId: 1,
+          albumId: 1
         },
         2: {
           id: 2,
           title: 'Sad Machine',
           songUrl: 'https://www.toneden.io/badhabitedm/post/sad-machine-bad-habit-flip',
-          artistId: 1
+          artistId: 1,
+          albumId: 1
         }
       },
       artists: {
