@@ -23,7 +23,7 @@
           title: 'Worlds',
           year: '2014',
           genre: 'Electronic',
-          coverUrl: 'https://upload.wikimedia.org/wikipedia/en/e/eb/Porter_Robinson_-_Worlds.jpg',
+          coverUrl: 'https://upload.wikimedia.org/wikipedia/en/e/eb/Porter_Robinson_-_Worlds.jpg'
           artistId: 1
         }
       },
@@ -31,16 +31,14 @@
         1: {
           id: 1,
           title: 'Divinity',
-          songUrl: 'https://www.toneden.io/badhabitedm/post/divinity-bad-habit-flip',
-          artistId: 1,
-          albumId: 1
+          songUrl: 'https://www.toneden.io/badhabitedm/post/divinity-bad-habit-flip,
+          artistId: 1
         },
         2: {
           id: 2,
           title: 'Sad Machine',
-          songUrl: 'https://www.toneden.io/badhabitedm/post/sad-machine-bad-habit-flip',
-          artistId: 1,
-          albumId: 1
+          songUrl: 'https://www.toneden.io/badhabitedm/post/sad-machine-bad-habit-flip,
+          artistId: 1
         }
       },
       artists: {
@@ -123,7 +121,8 @@
     },
 
     ui: {
-      modalOpen: true/false
+      modalOpen: true/false,
+      playbackProgressBar: percentage
     },
 
     session: {
@@ -131,9 +130,8 @@
     },
 
     errors: {
-      userErrors: ["Please name your playlist"],
-      sessionErrors: ["Invalid username/password"],
-      playlistErrors: ["Playlist must have at least one song"]
+      playlistErrors: ["Please name your playlist", "Playlist must have at least one song"],
+      sessionErrors: ["Invalid username/password"]
     }
   }
 ```
