@@ -49,6 +49,7 @@
 | :----------- | :-------: | :-------------------- |
 | `id`         |  integer  | not null, primary key |
 | `title`      |  string   | not null              |
+| `duration`   |  string   | not null              |
 | `artist_id`  |  integer  | not null, indexed     |
 | `album_id`   |  integer  | not null, indexed     |
 | `created_at` | datetime  | not null              |
