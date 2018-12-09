@@ -1,6 +1,6 @@
 # Sample State
 
-### Removed entities from my global state because each page is self-contained.
+Removed entities from my global state because each page is self-contained.
 For example: When I need a specific set of albums, there is no need for all the albums in my database to be in the frontend global state, because each component only requests a select number of them (i.e. the ones I specifically saved to my library, or the ones specifically featured).
 
 ```js
