@@ -79,14 +79,18 @@ This requires:
   - `image` presentation will differ between artist and album/playlist (css for dealing with image presentation - circular: true for artists, circular: false for albums/playlists)
 - Routing "Library" link on sidebar to '/library/playlists'
 
-### 5. Implement Home/Library Functionality (1.5 days, 12/14/2018-12/16/2018)
+### 5. Implement Home/Library Functionality (2 days, 12/14/2018-12/16/2018)
 
-#### 5a. Build out Album/Playlist Show Page (1.5 days)
+#### 5a. Build out Album/Playlist Show Pages (1.5 days)
 
+(Home and Library link to same Album/Playlist Show Pages)
 (Playlist Show Page has the same format as Album Show Page)
 
 - Users can click on album/playlist title/name to see the corresponding album/playlist show page
 - Users can click on album or playlist images to play corresponding songs with the music player (will implement later when I add continuous play feature)
+- Users can see all songs in album/playlist
+- Users can hover over songs to reveal play button and "..." button ("..." opens popover with "save to library" and "add to playlist" functionality)
+- Users can click on specific songs to play (will implement functionality later)
 
 This requires:
 
@@ -110,7 +114,29 @@ This requires:
   - album year, number of songs
   - "remove from library" button
 
-#### 5b. Build out Artist Show Page (optional)
+#### 5b. Build out Song Show Page (0.5 day)
+
+(Home has NO Song category, Library has Song category and links to this Song Show Page)
+
+- Users can see all their saved songs in list format
+- Users can hover over songs to reveal play button and "..." button ("..." opens popover with "save to library" and "add to playlist" functionality)
+- Users can click on Song to play
+
+This requires:
+
+- Fetching current user's saved songs (via ajax request)
+- Fetching specific song information:
+
+1. song title
+2. album title
+3. artist
+4. song duration
+
+- Creating List and ListItem components (to display songs) - most of this should be done in part 5b!
+  - Hovering over song darkens it and clicking song plays it
+  - Each ListItem has "+" button that let's user save song to their library
+
+#### 5c. Build out Artist Show Page (optional)
 
 - Users can click on artist name to see the corresponding artist show page
 - Users can click on artist images to see the corresponding artist show page (if I have time, clicking on artist image will play artist's "popular" songs, which will be listed on the artist's show page)
