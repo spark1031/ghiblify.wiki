@@ -59,15 +59,6 @@ const walkmanXState = {
 					"https://www.youtube.com/watch?v=6FOUqQt3Kg0",
 				artistId: 2,
 				albumId: 2
-			},
-			4: {
-				id: 4,
-				title: "Sad Machine",
-				duration: 183,
-				songUrl:
-					"https://www.toneden.io/badhabitedm/post/sad-machine-bad-habit-flip",
-				artistId: 1,
-				albumId: 1
 			}
 		},
 		artists: {
