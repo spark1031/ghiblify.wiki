@@ -1,16 +1,39 @@
 # Sample State
 
-Removed entities from my global state because each page is self-contained.
-For example: When I need a specific set of albums, there is no need for all the albums in my database to be in the frontend global state, because each component only requests a select number of them (i.e. the ones I specifically saved to my library, or the ones specifically featured).
-
 ```js
 const walkmanXState = {
-	ui: {
-		modalOpen: true / false
-	},
-
-	player: {
-		songs: [{
+	entities: {
+		users: {
+			1: {
+				id: 1,
+				username: "sparky",
+				photoUrl: "https://cdn.bulbagarden.net/upload/7/70/Ritchie_Sparky.png"
+			},
+			2: {
+				id: 2,
+				username: "bchillman",
+				photoUrl: "https://pbs.twimg.com/media/DZjAWVHVAAALpBd.jpg"
+			},
+			3: {
+				id: 3,
+				username: "curlyboiz",
+				photoUrl:
+					"http://www.benmvp.com/static/object-literal-8be4cb006c190374c78335d2828a8c74-b10a0.png"
+			}
+		},
+		albums: {
+			1: {
+				id: 1,
+				title: "Worlds",
+				year: "2014",
+				genre: "Electronic",
+				coverUrl:
+					"https://upload.wikimedia.org/wikipedia/en/e/eb/Porter_Robinson_-_Worlds.jpg",
+				artistId: 1
+			}
+		},
+		songs: {
+			1: {
 				id: 1,
 				title: "Divinity",
 				duration: 150,
@@ -18,7 +41,8 @@ const walkmanXState = {
 					"https://www.toneden.io/badhabitedm/post/divinity-bad-habit-flip",
 				artistId: 1,
 				albumId: 1
-			}, {
+			},
+			2: {
 				id: 2,
 				title: "Sad Machine",
 				duration: 183,
@@ -27,10 +51,95 @@ const walkmanXState = {
 				artistId: 1,
 				albumId: 1
 			}
-		],
-		currentSongIndex: 1 (0 thru songs.length),
-		isPlaying: true/false,
-		currentPlayDuration: 22 (in seconds, gets updated every second)
+		},
+		artists: {
+			1: {
+				id: 1,
+				name: "Porter Robinson",
+				imageUrl:
+					"https://www.edmtunes.com/wp-content/uploads/2017/12/porterrobinson.jpg"
+			}
+		},
+		playlists: {
+			1: {
+				id: 1,
+				name: "Awakening",
+				creatorId: 1
+			},
+			2: {
+				id: 2,
+				name: "Chill Vibes",
+				creatorId: 2
+			},
+			3: {
+				id: 3,
+				name: "Vanilla DOM",
+				creatorId: 1
+			}
+		},
+		playlistSaves: {
+			1: {
+				id: 1,
+				userId: 2,
+				playlistId: 3
+			},
+			2: {
+				id: 2,
+				userId: 3,
+				playlistId: 3
+			}
+		},
+		albumSaves: {
+			1: {
+				id: 1,
+				userId: 2,
+				albumId: 1
+			},
+			2: {
+				id: 2,
+				userId: 1,
+				albumId: 1
+			}
+		},
+		artistSaves: {
+			1: {
+				id: 1,
+				userId: 2,
+				artistId: 1
+			},
+			2: {
+				id: 2,
+				userId: 1,
+				artistId: 1
+			}
+		},
+		playlistSongs: {
+			1: {
+				id: 1,
+				songId: 2,
+				playlistId: 3
+			},
+			2: {
+				id: 2,
+				songId: 1,
+				playlistId: 3
+			},
+			3: {
+				id: 1,
+				songId: 2,
+				playlistId: 1
+			}
+		}
+	},
+
+	ui: {
+		modalOpen: true / false,
+		musicPlayer: {
+			songIds: [1, 2],
+			currentSongIndex: 1 (0 thru songs.length),
+			isPlaying: true/false,
+			currentPlayDuration: 22 (in seconds, gets updated every second)
+		}
 	},
 
 	session: {
