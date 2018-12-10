@@ -50,6 +50,24 @@ const walkmanXState = {
 					"https://www.toneden.io/badhabitedm/post/sad-machine-bad-habit-flip",
 				artistId: 1,
 				albumId: 1
+			},
+			3: {
+				id: 3,
+				title: "RSPEC",
+				duration: 183,
+				songUrl:
+					"https://www.youtube.com/watch?v=6FOUqQt3Kg0",
+				artistId: 2,
+				albumId: 2
+			},
+			4: {
+				id: 4,
+				title: "Sad Machine",
+				duration: 183,
+				songUrl:
+					"https://www.toneden.io/badhabitedm/post/sad-machine-bad-habit-flip",
+				artistId: 1,
+				albumId: 1
 			}
 		},
 		artists: {
@@ -58,6 +76,11 @@ const walkmanXState = {
 				name: "Porter Robinson",
 				imageUrl:
 					"https://www.edmtunes.com/wp-content/uploads/2017/12/porterrobinson.jpg"
+			},
+			2: {
+				id: 2,
+				name: "Aretha Franklin",
+				imageUrl: "https://www.youtube.com/watch?v=6FOUqQt3Kg0"
 			}
 		},
 		playlists: {
