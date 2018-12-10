@@ -41,36 +41,46 @@
 
     - `/browse/featured`
 
-      - `Featured`
-        - `CollectionList`
-          - `PlaylistCollectionContainer` (since I need to dispatch actions to update `player` state in global store)
-            - `Collection` (pass down `playlists: [{},{}]` as props)
-              - `CollectionItem` (display 2)
-          - `AlbumCollectionContainer` (since I need to dispatch actions to update `player` state in global store)
-            - `Collection` (pass down `albums: [{} x6]` as props)
-              - `CollectionItem` (display 6)
-          - `ArtistCollection` (specify in render, circular images and pass down as props; pass down `playlists: [{} x6]` as props)
-            - `Collection`
-              - `CollectionItem` (display 6)
+      - `FeaturedContainer`
+
+        - `Featured`
+
+          - `CollectionList`
+
+            - `PlaylistCollectionContainer` (since I need to dispatch actions to update `player` state in global store)
+              - `Collection` (pass down `playlists: [{},{}]` as props)
+                - `CollectionItem` (display 2)
+            - `AlbumCollectionContainer` (since I need to dispatch actions to update `player` state in global store)
+              - `Collection` (pass down `albums: [{} x6]` as props)
+                - `CollectionItem` (display 6)
+            - `ArtistCollection` (specify in render, circular images and pass down as props; pass down `playlists: [{} x6]` as props)
+              - `Collection`
+                - `CollectionItem` (display 6)
 
 * CollectionItem props include `circular: true/false` key-value pair
 
   - `/browse/albums`
 
-    - `Albums`
-      - `AlbumCollectionContainer` (display all)
-        - `Collection`
+    - `AlbumsContainer`
+      - `Albums`
+        - `AlbumCollectionContainer` (display all)
+          - `Collection`
+            - `CollectionItem`
 
   - `/browse/artist`
 
-    - `Artists`
-      - `ArtistCollection` (display all)
-        - `Collection`
+    - `ArtistsContainer`
+      - `Artists`
+        - `ArtistCollection` (display all)
+          - `Collection`
+            - `CollectionItem`
 
   - `/browse/genres`\* (optional)
-    - `Genres`
-      - `GenreCollection` (display 5 genres: Pop, Dance/Electronic, Country, R&B, Indie)
-        - `Collection`
+    - `GenresContainer`
+      - `Genres`
+        - `GenreCollection` (display 5 genres: Pop, Dance/Electronic, Country, R&B, Indie)
+          - `Collection`
+            - `CollectionItem`
 
 ---
 
@@ -92,12 +102,16 @@
           - `List`
         - `AlbumCollectionContainer`
           - `Collection`
+            - `CollectionItem`
         - `ArtistCollection`
           - `Collection`
+            - `CollectionItem`
         - `PlaylistCollectionContainer`
           - `Collection`
+            - `CollectionItem`
         - `UserCollection`
           - `Collection`
+            - `CollectionItem`
 
 ---
 
@@ -113,27 +127,30 @@
 
     - `/library/playlists`
 
-      - `PlaylistCollectionContainer`
-        - `Collection`
-          - `CollectionItem`
+      - `LibraryPlaylistsContainer` (fetch saved playlists, fetch the songs inside playlists)
+        - `PlaylistCollectionContainer`
+          - `Collection`
+            - `CollectionItem`
 
     - `/library/songs`
 
-      - `SongListContainer`
-        - `List`
-          - `ListItem`
+      - `LibrarySongsContainer` (fetch saved songs)
+        - `SongListContainer`
+          - `List`
+            - `ListItem`
 
     - `/library/albums`
 
-      - `AlbumCollectionContainer`
-        - `Collection`
-          - `CollectionItem`
+      - `LibraryAlbumsContainer` (fetch saved albums)
+        - `AlbumCollectionContainer` (fetch the songs inside specific album)
+          - `Collection`
+            - `CollectionItem`
 
     - `/library/artists`
-
-      - `ArtistCollection`
-        - `Collection`
-          - `CollectionItem`
+      - `LibraryArtistsContainer` (fetch saved artists)
+        - `ArtistCollectionContainer`
+          - `Collection`
+            - `CollectionItem`
 
 ---
 
@@ -153,6 +170,18 @@
 
 - `/playlist/:playlistId`
   - `PlaylistDetailsContainer`
+
+```js
+import { keys } from 'lodash';
+const mapStateToProps = (state, ownProps) => {
+  return (
+    songs: playlistSongSelector(ownProps.match.params.playlistId, state.entities)
+  )
+}
+
+const mapDispatchToProps
+```
+
     - `PlaylistDetails`
       - `PlaylistInfo` (album art of first song, playlist name, creator username, # of songs, play button)
       - `SongListContainer`
@@ -177,6 +206,18 @@
 
 ---
 
+## `MusicPlayer`
+
+- `MusicPlayerContainer`
+  - `MusicPlayer`
+
+    - `SongInfo` (album art, song title, artist)
+    - `MusicControls`
+    - `ProgressBar`
+    - `VolumeSlider`
+
+---
+
 ## `Users` (user's show)\* (optional)
 
 - `/user/:userId`
@@ -187,6 +228,5 @@
         - `PlaylistCollection`
           - `Collection`
             - `CollectionItem`
-      - `UserFollowsList` (list of user's followers and followees)
 
 ---
