@@ -13,7 +13,7 @@
 
 ### `users`
 
-- `GET` `api/users/:id` - returns user info (id, username, followers, followees, artists/playlists/albums saved to library)
+- `GET` `api/users/:id` - returns user info (id, username, followers, artists/playlists/albums saved to library)
 - `POST` `api/users` - creates user
 
 ---
@@ -23,11 +23,6 @@
 - `GET` `api/users/:userId/albums` - returns albums saved/created by current user as an array
 - `GET` `api/users/:userId/users` - returns users followed by current user as an array
 - `GET` `api/users/:userId/artists` - returns artists saved/created by current user as an array
-
----
-
-- `POST` `api/user_follows` - follow a user (followee_id, follower_id)
-- `DELETE` `api/user_follows/:followedUserId` - unfollow a user (followee_id, follower_id)
 
 ### `songs`
 
@@ -48,6 +43,7 @@
 - `GET` `api/playlists` - returns a set number of playlists from database
 - `GET` `api/playlists/:playlistId` - returns information for specific playlist (name, creator)
 - `POST` `api/playlists` - creates new playlist
+- `PATCH` `api/playlists/:playlistId` - updates existing playlist (e.g. adding a song)
 - `DELETE` `api/playlists/:playlistId` - deletes a playlist
 
 ---
