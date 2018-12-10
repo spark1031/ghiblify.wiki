@@ -12,14 +12,12 @@
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
 
-- `has_many` `playlist_follows`
-- `has_many` `followed_playlists` (`through` `playlist_follows`; `source` `user`)
-- `has_many` `followed_user_follows`
-- `has_many` `followers_user_follows`
-- `has_many` `followed_users` (`through` `followed_user_follows`; `source` `user`)
-- `has_many` `followers` (`through` `followers_user_follows`; `source` `user`)
-- `has_many` `artist_follows`
-- `has_many` `followed_artists` (`through` `artist_follows`; `source` `user`)
+- `has_many` `playlist_saves`
+- `has_many` `saved_playlists` (`through` `playlist_saves`; `source` `user`)
+- `has_many` `album_saves`
+- `has_many` `saved_albums` (`through` `album_saves`; `source` `user`)
+- `has_many` `artist_saves`
+- `has_many` `saved_artists` (`through` `artist_saves`; `source` `user`)
 - `has_many` `playlists`
 - index on `username, unique: true`
 - index on `email, unique: true`
@@ -49,7 +47,7 @@
 | :----------- | :-------: | :-------------------- |
 | `id`         |  integer  | not null, primary key |
 | `title`      |  string   | not null              |
-| `duration`   |  string   | not null              |
+| `duration`   |  integer  | not null              |
 | `artist_id`  |  integer  | not null, indexed     |
 | `album_id`   |  integer  | not null, indexed     |
 | `created_at` | datetime  | not null              |
@@ -63,6 +61,7 @@
 - `album_id` references `albums`
 - index on `artist_id`
 - index on `album_id`
+- `duration` in seconds
 
 ## `artists`
 
@@ -73,8 +72,10 @@
 | `created_at` | datetime  | not null              |
 | `updated_at` | datetime  | not null              |
 
-- `has_many` `artist_follows`
-- `has_many` `followers` (`through` `artist_follows`; `source` `artist`)
+- `has_many` `album_saves`
+- `has_many` `savers` (`through` `album_saves`; `source` `album`)
+- `has_many` `artist_saves`
+- `has_many` `savers` (`through` `artist_saves`; `source` `artist`)
 - `has_many` `albums`
 - `has_many` `songs`
 - index on `name`
@@ -89,8 +90,8 @@
 | `created_at` | datetime  | not null              |
 | `updated_at` | datetime  | not null              |
 
-- `has_many` `playlist_follows`
-- `has_many` `followers` (`through` `playlist_follows`; `source` `playlist`)
+- `has_many` `playlist_saves`
+- `has_many` `savers` (`through` `playlist_saves`; `source` `playlist`)
 - `has_many` `playlist_songs`
 - `has_many` `songs` (`through` `playlist_songs`; `source` `playlist`)
 - `belongs_to` `creator` (user)
@@ -98,7 +99,7 @@
 - index on `creator_id`
 - index on `name`
 
-## `playlist_follows`
+## `playlist_saves`
 
 | column name   | data type | details               |
 | :------------ | :-------: | :-------------------- |
@@ -108,33 +109,33 @@
 | `created_at`  | datetime  | not null              |
 | `updated_at`  | datetime  | not null              |
 
-- joins table: a user follows many playlists & a playlist has many followers
-- `belongs_to` `follower`
+- joins table: a user saves many playlists & a playlist is saved by many users
+- `belongs_to` `saver`
 - `belongs_to` `playlist`
 - `user_id` references `users`
 - `playlist_id` references `playlists`
 - index on `user_id`
 - index on `playlist_id`
 
-## `user_follows`
+## `album_saves`
 
-| column name   | data type | details               |
-| :------------ | :-------: | :-------------------- |
-| `id`          |  integer  | not null, primary key |
-| `followee_id` |  integer  | not null, indexed     |
-| `follower_id` |  integer  | not null, indexed     |
-| `created_at`  | datetime  | not null              |
-| `updated_at`  | datetime  | not null              |
+| column name  | data type | details               |
+| :----------- | :-------: | :-------------------- |
+| `id`         |  integer  | not null, primary key |
+| `user_id`    |  integer  | not null, indexed     |
+| `album_id`   |  integer  | not null, indexed     |
+| `created_at` | datetime  | not null              |
+| `updated_at` | datetime  | not null              |
 
-- joins table: a user has many followers & a user follows many users
-- `belongs_to` `followee`
-- `belongs_to` `follower`
-- `followee_id` references `users`
-- `follower_id` references `users`
-- index on `followee_id`
-- index on `follower_id`
+- joins table: a user saves many albums & an album is saved by many users
+- `belongs_to` `saver`
+- `belongs_to` `album`
+- `user_id` references `users`
+- `album_id` references `albums`
+- index on `user_id`
+- index on `album_id`
 
-## `artist_follows`
+## `artist_saves`
 
 | column name  | data type | details               |
 | :----------- | :-------: | :-------------------- |
@@ -144,7 +145,7 @@
 | `created_at` | datetime  | not null              |
 | `updated_at` | datetime  | not null              |
 
-- joins table: a user follows many artists & a artist has many followers
+- joins table: a user saves many artists & an artist is saved by many users
 - `belongs_to` `user`
 - `belongs_to` `artist`
 - `user_id` references `users`
