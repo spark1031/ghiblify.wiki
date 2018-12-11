@@ -18,11 +18,10 @@
 
 ---
 
-- `GET` `api/users/:userId/songs` - returns songs saved by current user as an array
-- `GET` `api/users/:userId/playlists` - returns playlists saved/created by current user as an array
-- `GET` `api/users/:userId/albums` - returns albums saved/created by current user as an array
-- `GET` `api/users/:userId/users` - returns users followed by current user as an array
-- `GET` `api/users/:userId/artists` - returns artists saved/created by current user as an array
+- `GET` `api/song_saves` - returns songs saved by current user as an array
+- `GET` `api/playlist_saves` - returns playlists saved/created by current user as an array
+- `GET` `api/album_saves` - returns albums saved by current user as an array
+- `GET` `api/artist_saves` - returns artists saved by current user as an array
 
 ### `songs`
 
@@ -48,24 +47,16 @@
 
 ---
 
-- `GET` `api/playlists/:playlistId/songs` - returns songs in a specific playlist as an array
-- `POST` `api/playlists/:playlistId/songs` - add song to playlist
+//Is this needed? or can I use `PATCH` to add and/or remove songs
+
 - `DELETE` `api/playlists/:playlistId/songs/:songId` - remove a song from playlist
 
 ### `artists`
 
 - `GET` `api/artists` - returns a set number of artists from database
-- `GET` `api/artists/:artistId` - returns information for specific artist (id, name)
+- `GET` `api/artists/:artistId` - returns information for specific artist (id, name) along with his/her corresponding albums/songs
 
----
-
-- `GET` `api/artists/:artistId/songs` - returns a specific artist's songs as an array
-
----
-
-- `GET` `api/artists/:artistId/albums` - returns a specific artist's albums as an array
-
-\*\*adding song to playlist, following a friend (how would I establish these routes, how do I utilize my joins tables)
+\*\*adding song to playlist (how would I establish these routes, how do I utilize my joins tables)
 
 ```js
 const getFeaturedSongs = num =>
