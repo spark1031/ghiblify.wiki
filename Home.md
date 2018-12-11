@@ -1,11 +1,11 @@
-Welcome to the WalkmanX wiki!
+Welcome to the Ghiblify wiki!
 
-# WalkmanX Design Documents
+# Ghiblify Design Documents
 
-[WalkmanX Live]()
+[Ghiblify Live]()
 
-+ [MVP list](mvp-list)
-+ [Schema](schema)
-+ [Sample State](sample-state)
-+ [Frontend routes and components](frontend-routes)
-+ [Backend routes](backend-routes)
+- [MVP list](mvp-list)
+- [Schema](schema)
+- [Sample State](sample-state)
+- [Frontend routes and components](frontend-routes)
+- [Backend routes](backend-routes)
