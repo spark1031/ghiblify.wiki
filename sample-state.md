@@ -1,7 +1,7 @@
 # Sample State
 
 ```js
-const walkmanXState = {
+const GhiblifyState = {
 	entities: {
 		users: {
 			1: {
