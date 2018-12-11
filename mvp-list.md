@@ -1,6 +1,6 @@
 ### Minimum Viable Product:
 
-WalkmanX is a music streaming application (Spotify-clone) that allows users to: 1) save their favorite songs/albums/playlists/artists to their libraries, 2) create their own playlists and add songs to their playlists, 3) continuously play music while navigating the site
+Ghiblify is a Studio Ghibli-themed music streaming application (Spotify-clone) that allows users to: 1) save their favorite Studio Ghibli soundtrack songs/albums/playlists/artists to their libraries, 2) create their own playlists and add songs to their playlists, 3) continuously play music while navigating the site
 
 ### 1. User Auth: Sign up, login/logout, and guest/demo login (2 days, 12/11/2018-12/13/2018)
 
