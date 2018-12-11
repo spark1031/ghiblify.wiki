@@ -28,7 +28,7 @@
 | column name  | data type | details               |
 | :----------- | :-------: | :-------------------- |
 | `id`         |  integer  | not null, primary key |
-| `title`      |  string   | not null              |
+| `title`      |  string   | not null, indexed     |
 | `year`       |  integer  | not null              |
 | `genre`      |  string   | not null, indexed     |
 | `artist_id`  |  integer  | not null, indexed     |
@@ -40,13 +40,14 @@
 - `artist_id` references `artists`
 - index on `artist_id`
 - index on `genre`
+- index on `title`
 
 ## `songs`
 
 | column name  | data type | details               |
 | :----------- | :-------: | :-------------------- |
 | `id`         |  integer  | not null, primary key |
-| `title`      |  string   | not null              |
+| `title`      |  string   | not null, indexed     |
 | `duration`   |  integer  | not null              |
 | `artist_id`  |  integer  | not null, indexed     |
 | `album_id`   |  integer  | not null, indexed     |
@@ -61,6 +62,7 @@
 - `album_id` references `albums`
 - index on `artist_id`
 - index on `album_id`
+- index on `title`
 - `duration` in seconds
 
 ## `artists`
