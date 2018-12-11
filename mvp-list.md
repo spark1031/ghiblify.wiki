@@ -175,7 +175,8 @@ This requires:
 
 #### 6c. Saving Playlists to Library (0.5 day)
 
-- Users can save playlists
+- A user will automatically have the playlists he/she creates, saved to his/her library
+- Users can save other people's playlists to their libraries
 
 This requires:
 
