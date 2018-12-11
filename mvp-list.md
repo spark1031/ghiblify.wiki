@@ -2,7 +2,7 @@
 
 WalkmanX is a music streaming application (Spotify-clone) that allows users to: 1) save their favorite songs/albums/playlists/artists to their libraries, 2) create their own playlists and add songs to their playlists, 3) continuously play music while navigating the site
 
-### 1. User Auth: Sign up, login/logout, and guest/demo login (1 day, 12/11/2018-12/12/2018)
+### 1. User Auth: Sign up, login/logout, and guest/demo login (2 days, 12/11/2018-12/13/2018)
 
 - Users can sign up, and are immediately logged in
 - Users can login/logout
@@ -27,9 +27,7 @@ $.ajax({
 });
 ```
 
-### 2. Hosting on Heroku (1 day, 12/12/2018-12/13/2018)
-
-- Set up AWS/S3 database
+### 2. Hosting on Heroku (0.5 day, 12/13/2018)
 
 ### 3. Create frontend navigational scaffolding (0.5 day, 12/13/2018)
 
@@ -47,7 +45,7 @@ $.ajax({
 
 This requires:
 
-- Establishing album CRUD API endpoints
+- Establishing album GET API endpoints
   - Seeding albums data and corresponding songs and artists data
 - Fetching albums on home page (able to issue ajax request, fetchAlbums, to store on global state)
 - Making generic Collection and CollectionItem components (`image`, `title`, optional: `subTitle`)
@@ -93,6 +91,8 @@ This requires:
 - Users can click on specific songs to play (will implement functionality later)
 
 This requires:
+
+- Setting up AWS/S3 database
 
 - Fetching specific album information:
 
