@@ -65,13 +65,13 @@ const GhiblifyState = {
 			1: {
 				id: 1,
 				name: "Porter Robinson",
-				imageUrl:
+				photoUrl:
 					"https://www.edmtunes.com/wp-content/uploads/2017/12/porterrobinson.jpg"
 			},
 			2: {
 				id: 2,
 				name: "Aretha Franklin",
-				imageUrl: "https://www.youtube.com/watch?v=6FOUqQt3Kg0"
+				photoUrl: "https://www.youtube.com/watch?v=6FOUqQt3Kg0"
 			}
 		},
 		playlists: {
