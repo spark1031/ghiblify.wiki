@@ -78,12 +78,14 @@ const GhiblifyState = {
 			1: {
 				id: 1,
 				name: "Awakening",
-				creatorId: 1
+				creatorId: 1,
+                                coverUrl: "https://www.youtube.com/watch?v=6FOUqQt3Kg0"
 			},
 			2: {
 				id: 2,
 				name: "Chill Vibes",
-				creatorId: 2
+				creatorId: 2,
+                                coverUrl: "https://www.youtube.com/watch?v=6FOUqQt3Kg0"
 			},
 			3: {
 				id: 3,
