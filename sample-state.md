@@ -151,10 +151,10 @@ const GhiblifyState = {
 	ui: {
 		modalOpen: true / false,
 		musicPlayer: {
-			songIds: [1, 2],
+			trackList: [songObject, songObject],
 			currentSongIndex: 1 (0 thru songs.length),
 			isPlaying: true/false,
-			currentPlayDuration: 22 (in seconds, gets updated every second)
+			currentPlayDuration: 21% (percent of total song duration, gets updated every second)
 		}
 	},
 
