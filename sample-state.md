@@ -154,7 +154,7 @@ const GhiblifyState = {
 			trackList: [songObject, songObject],
 			currentSongIndex: 1 (0 thru songs.length),
 			isPlaying: true/false,
-			currentPlayDuration: 21% (percent of total song duration, gets updated every second)
+			currentPlayProgress: 21% (percent of total song duration, gets updated every second)
 		}
 	},
 
