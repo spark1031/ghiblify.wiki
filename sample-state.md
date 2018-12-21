@@ -6,19 +6,15 @@ const GhiblifyState = {
 		users: {
 			1: {
 				id: 1,
-				username: "sparky",
-				photoUrl: "https://cdn.bulbagarden.net/upload/7/70/Ritchie_Sparky.png"
+				username: "sparky"
 			},
 			2: {
 				id: 2,
-				username: "bchillman",
-				photoUrl: "https://pbs.twimg.com/media/DZjAWVHVAAALpBd.jpg"
+				username: "bchillman"
 			},
 			3: {
 				id: 3,
-				username: "curlyboiz",
-				photoUrl:
-					"http://www.benmvp.com/static/object-literal-8be4cb006c190374c78335d2828a8c74-b10a0.png"
+				username: "curlyboiz"
 			}
 		},
 		albums: {
@@ -65,27 +61,25 @@ const GhiblifyState = {
 			1: {
 				id: 1,
 				name: "Porter Robinson",
-				photoUrl:
+				imageUrl:
 					"https://www.edmtunes.com/wp-content/uploads/2017/12/porterrobinson.jpg"
 			},
 			2: {
 				id: 2,
 				name: "Aretha Franklin",
-				photoUrl: "https://www.youtube.com/watch?v=6FOUqQt3Kg0"
+				imageUrl: "https://www.youtube.com/watch?v=6FOUqQt3Kg0"
 			}
 		},
 		playlists: {
 			1: {
 				id: 1,
 				name: "Awakening",
-				creatorId: 1,
-                                coverUrl: "https://www.youtube.com/watch?v=6FOUqQt3Kg0"
+				creatorId: 1
 			},
 			2: {
 				id: 2,
 				name: "Chill Vibes",
-				creatorId: 2,
-                                coverUrl: "https://www.youtube.com/watch?v=6FOUqQt3Kg0"
+				creatorId: 2
 			},
 			3: {
 				id: 3,
@@ -149,12 +143,15 @@ const GhiblifyState = {
 	},
 
 	ui: {
-		modalOpen: true / false,
+		modal: null/{
+			type: "newPlaylist" or "addToPlaylist"
+		},
 		musicPlayer: {
-			trackList: [songObject, songObject],
+			currentPlayingPlaylist: (playlist object/null),
+			currentPlayingAlbum: (album object/null),
+			trackList: (array of song objects)
 			currentSongIndex: 1 (0 thru songs.length),
-			isPlaying: true/false,
-			currentPlayProgress: 21% (percent of total song duration, gets updated every second)
+			isPlaying: true/false
 		}
 	},
 
