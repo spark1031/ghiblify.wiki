@@ -42,51 +42,15 @@
 - `GET` `api/playlists` - returns a set number of playlists from database
 - `GET` `api/playlists/:playlistId` - returns information for specific playlist (name, creator)
 - `POST` `api/playlists` - creates new playlist
-- `PATCH` `api/playlists/:playlistId` - updates existing playlist (e.g. adding a song)
+- `PATCH` `api/playlists/:playlistId` - updates existing playlist (e.g. changing playlist name)
 - `DELETE` `api/playlists/:playlistId` - deletes a playlist
 
----
+### `playlist_songs`
 
-//Is this needed? or can I use `PATCH` to add and/or remove songs
-
-- `DELETE` `api/playlists/:playlistId/songs/:songId` - remove a song from playlist
+- `POST` `api/playlistSongs` - adds song to a playlist
+- `DELETE` `api/playlistSongs/:playlistSongId` - removes a song from a playlist
 
 ### `artists`
 
 - `GET` `api/artists` - returns a set number of artists from database
 - `GET` `api/artists/:artistId` - returns information for specific artist (id, name) along with his/her corresponding albums/songs
-
-\*\*adding song to playlist (how would I establish these routes, how do I utilize my joins tables)
-
-```js
-const getFeaturedSongs = num =>
-	$.ajax({
-		method: "GET",
-		url: "api/songs",
-		data: {
-			count: num
-		}
-	});
-
-//nested resources required
-const getUserSongs = userId =>
-	$.ajax({
-		method: "GET",
-		url: "api/users/{userId}/songs"
-	});
-```
-
-```ruby
-class Api::SongsController < ApplicationController
-
-  def index
-    @songs = Song.take(params.count)
-    if @songs
-      render json: 'api/songs/index'
-    else
-      # errors
-    end
-  end
-end
-
-```
